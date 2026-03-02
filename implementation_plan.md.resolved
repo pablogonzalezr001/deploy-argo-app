@@ -1,0 +1,38 @@
+# Proyecto Java con Spring Boot, Gateway, Microservice-One, GitHub Actions y Argo CD
+
+## Objetivo
+Crear una estructura inicial de microservicios con Java 23, Gradle, Spring Boot (versión 3.x, ya que la 4 aún no está disponible) que incluye un API Gateway enrutanado hacia un microservicio secundario. Además, configurar un pipeline en GitHub Actions para compilar y subir imágenes a Docker Hub, y explicar el proceso de integración con Argo CD y Minikube.
+
+## Cambios Propuestos
+
+### Spring Boot Projects
+- Generar `api-gateway`:
+  - Dependencias: `spring-cloud-starter-gateway`.
+  - Configuración: `application.yml` configurado para enrutar el path `/api/**` hacia `microservice-one`.
+- Generar `microservice-one`:
+  - Dependencias: `spring-boot-starter-web`.
+  - Configuración: Controlador REST con un endpoint POST en `/api/data`.
+
+### Docker e Integración Continua (CI)
+#### [NEW] `api-gateway/Dockerfile`
+- Dockerfile para compilar y empaquetar el API Gateway usando una imagen base de Java 23.
+
+#### [NEW] `microservice-one/Dockerfile`
+- Dockerfile equivalente para `microservice-one`.
+
+#### [NEW] `.github/workflows/docker-publish.yml`
+- Pipeline de GitHub Actions que se activa en la rama `main`, compila ambos servicios vía Gradle, construye las imágenes Docker y hace un push a `docker.io/pablogonzalezr001/api-gateway` y `docker.io/pablogonzalezr001/microservice-one`.
+
+### Argo CD y Minikube
+#### [NEW] `argo-cd-guide.md` (Artefacto)
+- Documento explicando cómo configurar Argo CD Image Updater para detectar cambios en las imágenes dentro de Docker Hub, actualizar los manifiestos de un repositorio Git (GitOps), y desplegarlos en un clúster Kubernetes (Minikube).
+
+## Plan de Verificación
+
+### Tests Automatizados
+- Ejecutar `./gradlew build` en ambos proyectos para verificar que compilen y pasen los tests iniciales.
+
+### Verificación Manual
+- Iniciar localmente ambos servicios y ejecutar una solicitud POST hacia el puerto del API Gateway, comprobando que es enrutada exitosamente hacia el microservicio y retorna una respuesta HTTP 200.
+- Verificar que el pipeline de GitHub Actions tenga la sintaxis correcta usando herramientas de validación de YAML (o revisión visual).
+- Ejecutar `minikube start` y asegurar que el entorno de Kubernetes local funciona.

@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: microservice-one
+          uri: http://microservice-one:8081
+          predicates:
+            - Path=/api/**
