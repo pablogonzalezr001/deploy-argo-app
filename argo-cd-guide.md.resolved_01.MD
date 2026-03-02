@@ -48,6 +48,10 @@ El Image Updater es un componente adicional que monitorea el container registry 
 
 ```bash
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj-labs/argocd-image-updater/stable/manifests/install.yaml
+
+0r 
+
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj-labs/argocd-image-updater/v0.18.0/manifests/install.yaml
 ```
 
 ## 5. Configurar los Secretos de Docker Hub y GitHub

@@ -3,9 +3,12 @@ name: Docker Build and Publish
 on:
   push:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build_and_publish:
+    # Se ejecuta por defecto o si la variable "PUBLISH_TARGET" es "dockerhub"
+    if: vars.PUBLISH_TARGET == 'dockerhub' || vars.PUBLISH_TARGET == ''
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
